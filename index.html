@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EagleSight Opticals and Eye Clinic</title>
+  <meta name="description" content="EagleSight Opticals and Eye Clinic — Expert eye care, comprehensive eye exams, prescription eyewear, and contact lens fitting in Benin City, Edo State."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HOME-SPECIFIC ── */
+    .hero {
+      min-height: 100vh; padding-top: 72px;
+      display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+    }
+    @media (max-width: 1023px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero-text {
+      background: var(--cream); display: flex; flex-direction: column;
+      justify-content: center; padding: 80px 64px;
+    }
+    @media (max-width: 1023px) { .hero-text { padding: 64px 24px; } }
+
+    .hero-image { position: relative; overflow: hidden; min-height: 600px; }
+    @media (max-width: 1023px) { .hero-image.desktop { display: none; } }
+    .hero-image-mobile { height: 320px; overflow: hidden; display: none; }
+    @media (max-width: 1023px) { .hero-image-mobile { display: block; } }
+    .hero-image img, .hero-image-mobile img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+    .hero-badge {
+      position: absolute; bottom: 40px; left: 32px;
+      background: var(--dark); padding: 16px 24px; border-left: 3px solid var(--gold);
+    }
+    .hero-badge .badge-label { font-size: .65rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .hero-badge .badge-val { font-size: 1.1rem; font-weight: 700; color: var(--cream); }
+
+    .trust-badges { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 48px; }
+    .trust-badge { display: flex; align-items: center; gap: 8px; }
+    .trust-badge svg { color: var(--emerald); }
+    .trust-badge span { font-size: .8rem; color: var(--subtle); font-weight: 500; }
+
+    .stats-section { background: var(--emerald); padding: 56px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    @media (max-width: 767px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-val { font-weight: 700; font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--gold); line-height: 1; margin-bottom: 8px; letter-spacing: -.02em; }
+    .stat-lbl { font-size: .8rem; font-weight: 500; color: rgba(250,248,243,.8); letter-spacing: .06em; text-transform: uppercase; }
+
+    .about-section { padding: 100px 0; background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 767px) { .about-grid { grid-template-columns: 1fr; } }
+    .feature-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 480px) { .feature-cards { grid-template-columns: 1fr; } }
+
+    .services-section { background: var(--dark); padding: 100px 0; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: rgba(201,169,110,.15);
+    }
+    @media (max-width: 1023px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .services-grid { grid-template-columns: 1fr; } }
+
+    .service-card {
+      background: var(--dark); padding: 40px 36px; position: relative;
+      transition: background .3s;
+    }
+    .service-card:hover { background: #1E3328; }
+    .service-num {
+      position: absolute; top: 20px; right: 24px;
+      font-weight: 700; font-size: 3.5rem; color: rgba(201,169,110,.08);
+      line-height: 1; letter-spacing: -.04em; user-select: none;
+    }
+    .service-icon-box {
+      width: 44px; height: 44px; border: 1.5px solid rgba(201,169,110,.4);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+    }
+    .service-icon-box svg { color: var(--gold); }
+    .service-card h3 { font-weight: 600; font-size: 1.05rem; color: var(--cream); margin-bottom: 12px; line-height: 1.3; }
+    .service-card p  { font-size: .875rem; color: #8A9E94; line-height: 1.7; }
+
+    .why-section { background: var(--cream); padding: 100px 0; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 767px) { .why-grid { grid-template-columns: 1fr; } }
+    .why-visual { position: relative; }
+    .why-block { background: var(--emerald); padding: 56px 48px; position: relative; }
+    .why-block .big-num { font-weight: 700; font-size: clamp(2.5rem, 5vw, 4rem); color: var(--gold); line-height: 1; letter-spacing: -.03em; margin-bottom: 8px; }
+    .why-block .big-label { font-weight: 600; font-size: 1.1rem; color: var(--cream); margin-bottom: 16px; }
+    .why-block p { font-size: .9rem; color: rgba(250,248,243,.75); line-height: 1.7; }
+    .why-corner { position: absolute; bottom: -16px; right: -16px; width: 80px; height: 80px; background: var(--gold); }
+
+    .checklist { list-style: none; }
+    .checklist li { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+    .check-icon { width: 22px; height: 22px; background: rgba(14,107,80,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .check-icon svg { color: var(--emerald); }
+    .checklist span { font-size: .95rem; color: var(--muted); line-height: 1.6; }
+
+    .testimonials-section { background: var(--cream2); padding: 100px 0; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 900px)  { .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px)  { .testimonials-grid { grid-template-columns: 1fr; } }
+    .testimonial-card { background: #fff; padding: 36px 32px; border-top: 3px solid var(--gold); transition: box-shadow .3s; }
+    .testimonial-card:hover { box-shadow: 0 8px 32px rgba(12,26,20,.1); }
+    .stars { display: flex; gap: 4px; margin-bottom: 16px; }
+    .stars svg { color: var(--gold); fill: var(--gold); }
+    .testimonial-card blockquote { font-size: .925rem; color: var(--muted); line-height: 1.75; font-style: italic; margin-bottom: 24px; }
+    .testimonial-divider { border-top: 1px solid var(--border); padding-top: 20px; }
+    .testimonial-name { font-weight: 600; font-size: .9rem; color: var(--dark); }
+    .testimonial-role { font-size: .78rem; color: var(--gold); letter-spacing: .04em; margin-top: 2px; }
+
+    .cta-section {
+      background: #095d45; padding: 80px 0;
+      background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/cta-banner-bg-Q4U8Bho7zMY6QUG3mrVbok.webp');
+      background-size: cover; background-position: center; position: relative;
+    }
+    .cta-overlay { position: absolute; inset: 0; background: rgba(9,42,30,.78); pointer-events: none; }
+    .cta-inner { position: relative; z-index: 1; text-align: center; }
+    .cta-inner h2 { font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--cream); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 20px; }
+    .cta-inner p { font-size: 1rem; color: rgba(250,248,243,.8); line-height: 1.7; max-width: 480px; margin: 0 auto 40px; }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+    .contact-section { background: var(--cream); padding: 100px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    @media (max-width: 767px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+    .contact-icon { width: 40px; height: 40px; background: rgba(14,107,80,.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { color: var(--emerald); }
+    .contact-label { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .contact-value { font-size: .95rem; color: var(--muted); }
+    .contact-form { background: #fff; border: 1px solid var(--border); padding: 40px 36px; }
+    @media (max-width: 480px) { .contact-form { padding: 28px 20px; } }
+  </style>
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div style="max-width:520px">
+      <div class="section-label animate-up" style="margin-bottom:20px">Clarity. Precision. Care.</div>
+      <h1 class="animate-up delay-1" style="font-weight:100;font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.1;letter-spacing:-.025em;color:var(--dark);margin-bottom:8px">See the World</h1>
+      <h1 class="animate-up delay-1" style="font-weight:300;font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.1;letter-spacing:-.025em;color:var(--emerald);margin-bottom:28px">With Clarity.</h1>
+      <div class="animate-up delay-2" style="width:48px;height:2px;background:var(--gold);margin-bottom:28px"></div>
+      <p class="animate-up delay-2" style="font-size:1.05rem;line-height:1.75;color:var(--muted);margin-bottom:40px">
+        At EagleSight Opticals and Eye Clinic, we combine advanced diagnostic technology with compassionate care to protect and enhance your vision — for every stage of life.
+      </p>
+      <div class="animate-up delay-3" style="display:flex;flex-wrap:wrap;gap:16px">
+        <button class="btn-primary" onclick="navigate('contact.html')">Book an Appointment ›</button>
+        <button class="btn-gold" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</button>
+      </div>
+      <div class="trust-badges animate-in delay-4">
+        <div class="trust-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Certified Optometrists</span>
+        </div>
+        <div class="trust-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>State-of-the-art Equipment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image desktop">
+    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/hero-eaglesight_11ae2701.png" alt="EagleSight Eye Clinic — Doctor and patient during eye examination"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(250,248,243,.15) 0%,transparent 30%);pointer-events:none"></div>
+    <div class="hero-badge">
+      <div class="badge-label">Trusted Eye Care</div>
+      <div class="badge-val">12+ Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<div class="hero-image-mobile">
+  <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/hero-eaglesight_11ae2701.png" alt="EagleSight Eye Clinic"/>
+</div>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="text-center">
+        <div class="stat-val">5,000+</div>
+        <div class="stat-lbl">Patients Served</div>
+      </div>
+      <div class="text-center">
+        <div class="stat-val">12+</div>
+        <div class="stat-lbl">Years of Experience</div>
+      </div>
+      <div class="text-center">
+        <div class="stat-val">98%</div>
+        <div class="stat-lbl">Patient Satisfaction</div>
+      </div>
+      <div class="text-center">
+        <div class="stat-val">2</div>
+        <div class="stat-lbl">Specialist Optometrists</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-label" style="margin-bottom:20px">About EagleSight</div>
+        <h2 class="gold-rule" style="font-weight:700;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--dark);line-height:1.2;letter-spacing:-.02em;margin-bottom:32px">
+          Your Vision Is Our<br><span style="color:var(--emerald)">Greatest Priority</span>
+        </h2>
+        <p style="font-size:1rem;line-height:1.8;color:var(--muted);margin-bottom:20px">
+          EagleSight Opticals and Eye Clinic was founded with a singular purpose — to deliver world-class eye care that is accessible, compassionate, and precise. Our team of certified optometrists brings together decades of clinical expertise and a genuine passion for visual health.
+        </p>
+        <p style="font-size:1rem;line-height:1.8;color:var(--muted);margin-bottom:36px">
+          From routine eye exams to complex visual rehabilitation, we use state-of-the-art diagnostic tools to ensure every patient receives a thorough, personalised assessment.
+        </p>
+        <button class="btn-primary" onclick="navigate('contact.html')">Schedule a Consultation ›</button>
+      </div>
+      <div class="feature-cards reveal">
+        <div class="card">
+          <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div style="font-weight:600;font-size:.95rem;color:var(--dark);margin-bottom:8px">Expert Diagnosis</div>
+          <p style="font-size:.85rem;color:var(--subtle);line-height:1.65">Advanced imaging and testing for accurate, early detection.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div style="font-weight:600;font-size:.95rem;color:var(--dark);margin-bottom:8px">Patient-Centred Care</div>
+          <p style="font-size:.85rem;color:var(--subtle);line-height:1.65">Every consultation is tailored to your unique needs and lifestyle.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <div style="font-weight:600;font-size:.95rem;color:var(--dark);margin-bottom:8px">Certified Excellence</div>
+          <p style="font-size:.85rem;color:var(--subtle);line-height:1.65">Our optometrists hold top-tier professional certifications.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div style="font-weight:600;font-size:.95rem;color:var(--dark);margin-bottom:8px">Trusted Technology</div>
+          <p style="font-size:.85rem;color:var(--subtle);line-height:1.65">We invest in the latest equipment so you get the best outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px">
+      <div class="section-label" style="margin-bottom:20px">What We Offer</div>
+      <h2 style="font-weight:700;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--cream);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px">Our Clinical Services</h2>
+      <div style="width:48px;height:2px;background:var(--gold);margin:16px auto 0"></div>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Computerized Eye Exams</h3>
+        <p>Comprehensive, technology-driven eye examinations using advanced computerized equipment for precise, accurate results.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><line x1="10" y1="12" x2="14" y2="12"/></svg></div>
+        <h3>Glasses</h3>
+        <p>Prescription eyeglasses crafted to your exact specification — from single-vision to progressive and bifocal lenses.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Contact Lenses</h3>
+        <p>Expert fitting and guidance for daily, monthly, toric, and multifocal contact lenses suited to your lifestyle.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3>Low Vision Aids</h3>
+        <p>Specialist devices and magnification solutions to help patients with reduced vision maintain independence.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h3>Surgery Referrals</h3>
+        <p>Professional assessment and seamless referrals for cataract, LASIK, and other ocular surgical procedures.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3>Designer Frames</h3>
+        <p>A curated collection of premium designer frames to complement your prescription and personal style.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Anti-Blue Light Lenses</h3>
+        <p>Protective lenses that filter harmful blue light from screens, reducing eye strain and improving sleep quality.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+        <h3>Photochromic Lenses</h3>
+        <p>Light-adaptive lenses that automatically darken in sunlight and clear indoors — comfort in any environment.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">09</div>
+        <div class="service-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3>Children's Eye Care</h3>
+        <p>Gentle, child-friendly eye examinations and vision therapy to support healthy visual development from an early age.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <button class="btn-gold" onclick="navigate('contact.html')">Book a Service</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="container">
+    <div class="why-grid reveal">
+      <div class="why-visual">
+        <div class="why-block">
+          <div class="big-num">98%</div>
+          <div class="big-label">Patient Satisfaction Rate</div>
+          <p>Our patients consistently rate their experience with us as exceptional — a testament to our commitment to clinical excellence and warm, personal care.</p>
+        </div>
+        <div class="why-corner"></div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:20px">Why Choose Us</div>
+        <h2 class="gold-rule" style="font-weight:700;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--dark);line-height:1.2;letter-spacing:-.02em;margin-bottom:36px">
+          The EagleSight<br>Difference
+        </h2>
+        <ul class="checklist">
+          <li>
+            <div class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>Advanced diagnostic technology for precise results</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>Warm, patient-centred approach to every consultation</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>Wide selection of designer and affordable frames</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>Same-day prescription services available</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>Dedicated paediatric eye care suite</span>
+          </li>
+          <li>
+            <div class="check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span>Convenient appointment scheduling</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px">
+      <div class="section-label" style="margin-bottom:20px">Patient Stories</div>
+      <h2 style="font-weight:700;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--dark);line-height:1.2;letter-spacing:-.02em">What Our Patients Say</h2>
+      <div style="width:48px;height:2px;background:var(--gold);margin:16px auto 0"></div>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="stars">
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>"The team at EagleSight is exceptional. My eye exam was thorough and the doctor took time to explain everything clearly. I found the perfect frames too!"</blockquote>
+        <div class="testimonial-divider">
+          <div class="testimonial-name">Adaeze Okonkwo</div>
+          <div class="testimonial-role">Patient since 2021</div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>"Professional, modern, and genuinely caring. My children love coming here — the paediatric suite made them feel completely at ease."</blockquote>
+        <div class="testimonial-divider">
+          <div class="testimonial-name">Emeka Nwosu</div>
+          <div class="testimonial-role">Patient since 2022</div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>"I've been wearing glasses for 20 years and this is the most comprehensive eye exam I've ever had. Highly recommend EagleSight to everyone."</blockquote>
+        <div class="testimonial-divider">
+          <div class="testimonial-name">Chioma Eze</div>
+          <div class="testimonial-role">Patient since 2020</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-overlay"></div>
+  <div class="container cta-inner">
+    <div class="section-label" style="margin-bottom:20px;color:rgba(201,169,110,.8)">Take the First Step</div>
+    <h2>Your Eye Health Matters.<br>Book Your Exam Today.</h2>
+    <p>Don't wait until vision problems affect your quality of life. Schedule a comprehensive eye examination with our specialist team.</p>
+    <div class="cta-buttons">
+      <button onclick="navigate('contact.html')" style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--dark);font-weight:700;font-size:.875rem;letter-spacing:.04em;padding:14px 36px;border:2px solid var(--gold);text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s" onmouseover="this.style.background='transparent';this.style.color='#C9A96E'" onmouseout="this.style.background='#C9A96E';this.style.color='#0C1A14'">Book Appointment ›</button>
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cream);font-weight:600;font-size:.875rem;letter-spacing:.04em;padding:14px 36px;border:2px solid rgba(250,248,243,.4);text-transform:uppercase;cursor:pointer;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(250,248,243,1)'" onmouseout="this.style.borderColor='rgba(250,248,243,.4)'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Us Now
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid reveal">
+      <div>
+        <div class="section-label" style="margin-bottom:20px">Get In Touch</div>
+        <h2 class="gold-rule" style="font-weight:500;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--dark);line-height:1.2;letter-spacing:-.02em;margin-bottom:36px">
+          Visit Us or<br><span style="color:var(--emerald)">Send a Message</span>
+        </h2>
+        <div class="contact-info-item">
+          <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="contact-label">Location</div><div class="contact-value">73, Benin Agbor Road, By First Upstairs Bustop, Ikpoba Hill, Edo, Nigeria</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="contact-label">Phone</div><div class="contact-value">Call: 08058158064 | WhatsApp: 08068559408</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="contact-label">Email</div><div class="contact-value">eaglesighteyeclinicbenin@gmail.com</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="contact-label">Hours</div><div class="contact-value">Mon–Fri: 8am–6pm | Sat: 9am–3pm</div></div>
+        </div>
+      </div>
+      <div>
+        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact"/>
+          <p style="display:none"><label>Don't fill this: <input name="bot-field"/></label></p>
+          <div class="form-row" style="margin-bottom:20px">
+            <div>
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" name="firstName" required/>
+            </div>
+            <div>
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" name="lastName" required/>
+            </div>
+          </div>
+          <div style="margin-bottom:20px">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" name="email" required/>
+          </div>
+          <div style="margin-bottom:20px">
+            <label class="form-label">Message</label>
+            <textarea class="form-input form-textarea" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Send Message ›</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="components.js"></script>
+<script>
+  renderNavbar('Home');
+  renderFooter();
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services — EagleSight Opticals and Eye Clinic</title>
+  <meta name="description" content="Comprehensive eye care services at EagleSight — computerised eye exams, glasses, contact lenses, children's eye care and more in Benin City."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .featured-service {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center; margin-bottom: 80px;
+    }
+    @media (max-width: 767px) { .featured-service { grid-template-columns: 1fr; gap: 32px; } }
+    .featured-service.reverse { direction: rtl; }
+    .featured-service.reverse > * { direction: ltr; }
+
+    .svc-img-wrap { position: relative; }
+    .svc-img-wrap img { width: 100%; aspect-ratio: 4/3; object-fit: cover; position: relative; z-index: 1; }
+    .svc-img-border { position: absolute; top: 16px; right: 16px; width: calc(100% - 16px); height: calc(100% - 16px); border: 2px solid rgba(201,169,110,.25); z-index: 0; }
+    .svc-img-num { position: absolute; bottom: -20px; right: -16px; font-weight: 800; font-size: 5rem; color: rgba(201,169,110,.15); line-height: 1; z-index: 0; user-select: none; }
+    .featured-service.reverse .svc-img-border { right: auto; left: 16px; }
+    .featured-service.reverse .svc-img-num { right: auto; left: -16px; }
+
+    .svc-tagline { font-size: .68rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .svc-tagline svg { color: var(--gold); }
+    .svc-title { font-weight: 600; font-size: clamp(1.4rem,2.2vw,1.9rem); color: var(--dark); line-height: 1.25; letter-spacing: -.02em; margin-bottom: 20px; }
+    .svc-rule { width: 40px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+    .svc-desc { font-size: .95rem; color: var(--muted); line-height: 1.85; margin-bottom: 24px; }
+    .svc-bullets { margin: 0 0 28px; }
+    .svc-bullet { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: .875rem; color: var(--muted); }
+    .bullet-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); margin-top: 7px; flex-shrink: 0; }
+
+    .additional-section { padding: 60px 0 80px; background: #F3F0E8; }
+    .additional-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 24px; }
+    .add-card { background: var(--cream); padding: 36px 32px; border-top: 3px solid var(--gold); box-shadow: 0 2px 16px rgba(12,26,20,.06); transition: transform .2s, box-shadow .2s; }
+    .add-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(12,26,20,.1); }
+    .add-icon { width: 48px; height: 48px; background: rgba(14,107,80,.08); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .add-icon svg { color: var(--emerald); }
+    .add-title { font-weight: 600; font-size: 1.05rem; color: var(--dark); margin-bottom: 12px; line-height: 1.3; }
+    .add-desc { font-size: .875rem; color: var(--subtle); line-height: 1.75; }
+
+    .services-cta { background: var(--dark); padding: 80px 0; }
+    .services-cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    @media (max-width: 767px) { .services-cta-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-circle" style="top:-100px;right:-100px;width:500px;height:500px"></div>
+  <div class="container">
+    <div class="section-label" style="margin-bottom:16px">What We Offer</div>
+    <h1>Our Services<br><span>Expert Care for Every Eye</span></h1>
+    <p>From routine eye examinations to specialist optical solutions, EagleSight offers a comprehensive range of services to protect and enhance your vision at every stage of life.</p>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="container">
+    <div class="stat-bar-inner">
+      <div class="stat-item"><div class="val">9</div><div class="lbl">Specialist Services</div></div>
+      <div class="stat-item"><div class="val">13+</div><div class="lbl">Years of Experience</div></div>
+      <div class="stat-item"><div class="val">5,000+</div><div class="lbl">Patients Treated</div></div>
+      <div class="stat-item"><div class="val">1</div><div class="lbl">Dedicated Optometrist</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED SERVICES -->
+<section style="padding:80px 0 40px">
+  <div class="container">
+
+    <div class="featured-service reveal">
+      <div class="svc-img-wrap">
+        <div class="svc-img-border"></div>
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/service-eye-exam-niVy85yDVEFmkbXtjLoLME.webp" alt="Computerised eye examination equipment"/>
+        <div class="svc-img-num">01</div>
+      </div>
+      <div>
+        <div class="svc-tagline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Precision Diagnostics</div>
+        <h2 class="svc-title">Comprehensive Computerised Eye Exams</h2>
+        <div class="svc-rule"></div>
+        <p class="svc-desc">Our state-of-the-art computerised eye examinations go far beyond a simple vision check. Using advanced digital refraction technology, we assess your visual acuity, eye pressure, peripheral vision, and the overall health of your eyes — including early detection of conditions such as glaucoma, cataracts, and diabetic retinopathy.</p>
+        <ul class="svc-bullets">
+          <li class="svc-bullet"><div class="bullet-dot"></div>Digital refraction & visual acuity testing</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Intraocular pressure measurement</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Retinal health assessment</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Early detection of systemic eye conditions</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Book This Service ›</a>
+      </div>
+    </div>
+
+    <div class="featured-service reverse reveal">
+      <div class="svc-img-wrap">
+        <div class="svc-img-border"></div>
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/service-glasses-GWuEzuTSaKrEuDJzbs67Xk.webp" alt="Premium eyeglass frames collection"/>
+        <div class="svc-img-num">02</div>
+      </div>
+      <div>
+        <div class="svc-tagline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Clarity Tailored to You</div>
+        <h2 class="svc-title">Prescription Glasses</h2>
+        <div class="svc-rule"></div>
+        <p class="svc-desc">Following your eye examination, we help you select the perfect pair of prescription glasses from our wide range of frames. Our lenses are precision-cut to your exact prescription, and we offer single vision, bifocal, and progressive lens options.</p>
+        <ul class="svc-bullets">
+          <li class="svc-bullet"><div class="bullet-dot"></div>Single vision, bifocal & progressive lenses</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Wide frame selection for all face shapes</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Precision lens cutting & fitting</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Scratch-resistant & UV-protective coatings available</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Book This Service ›</a>
+      </div>
+    </div>
+
+    <div class="featured-service reveal">
+      <div class="svc-img-wrap">
+        <div class="svc-img-border"></div>
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/service-contact-lenses-LsuJdHxqTb28oFjJSjTyzw.webp" alt="Contact lens and solution"/>
+        <div class="svc-img-num">03</div>
+      </div>
+      <div>
+        <div class="svc-tagline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Freedom Without Frames</div>
+        <h2 class="svc-title">Contact Lenses</h2>
+        <div class="svc-rule"></div>
+        <p class="svc-desc">We offer a comprehensive contact lens service including daily, monthly, and extended-wear options, with speciality lenses for astigmatism and multifocal needs. Dr. Ezeimo performs a detailed fitting to ensure maximum comfort and visual clarity throughout the day.</p>
+        <ul class="svc-bullets">
+          <li class="svc-bullet"><div class="bullet-dot"></div>Daily, monthly & extended-wear options</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Toric lenses for astigmatism</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Multifocal contact lenses</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Fitting, training & aftercare included</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Book This Service ›</a>
+      </div>
+    </div>
+
+    <div class="featured-service reverse reveal">
+      <div class="svc-img-wrap">
+        <div class="svc-img-border"></div>
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/service-children-eyecare-Qum6bWR6ryoyrVKh3DETa8.webp" alt="Happy child with new eyeglasses"/>
+        <div class="svc-img-num">04</div>
+      </div>
+      <div>
+        <div class="svc-tagline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Protecting Young Vision</div>
+        <h2 class="svc-title">Children's Eye Care</h2>
+        <div class="svc-rule"></div>
+        <p class="svc-desc">Good vision is foundational to a child's learning and development. We offer gentle, child-friendly eye examinations designed to detect refractive errors, lazy eye, squint, and other conditions early — when treatment is most effective.</p>
+        <ul class="svc-bullets">
+          <li class="svc-bullet"><div class="bullet-dot"></div>Child-friendly examination techniques</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Early detection of amblyopia & strabismus</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>School vision screening support</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Fun frame selection for children</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Book This Service ›</a>
+      </div>
+    </div>
+
+    <div class="featured-service reveal">
+      <div class="svc-img-wrap">
+        <div class="svc-img-border"></div>
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/service-designer-frames-NQpK7LvUyef8E7DFYo8gXA.webp" alt="Designer eyeglass frames on velvet display"/>
+        <div class="svc-img-num">05</div>
+      </div>
+      <div>
+        <div class="svc-tagline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Where Style Meets Vision</div>
+        <h2 class="svc-title">Designer Frames</h2>
+        <div class="svc-rule"></div>
+        <p class="svc-desc">Our curated collection of designer frames features premium acetate, titanium, and mixed-material options. Whether you're looking for a subtle everyday frame or a bold statement piece, our team will help you find the perfect match for your face shape and lifestyle.</p>
+        <ul class="svc-bullets">
+          <li class="svc-bullet"><div class="bullet-dot"></div>Premium international & local brands</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Acetate, titanium & mixed-material options</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Expert frame styling consultation</li>
+          <li class="svc-bullet"><div class="bullet-dot"></div>Adjustments & repairs available</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Book This Service ›</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADDITIONAL SERVICES -->
+<section class="additional-section">
+  <div class="container">
+    <div style="margin-bottom:48px" class="reveal">
+      <div class="section-label" style="margin-bottom:12px">Specialist Solutions</div>
+      <h2 style="font-weight:600;font-size:clamp(1.6rem,2.5vw,2.2rem);color:var(--dark);line-height:1.2;letter-spacing:-.02em">More Ways We Can Help</h2>
+    </div>
+    <div class="additional-grid reveal">
+      <div class="add-card">
+        <div class="add-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="add-title">Low Vision Aids</div>
+        <p class="add-desc">For patients with significant visual impairment, we provide magnifiers, telescopic lenses, and electronic aids to maximise remaining functional vision and improve quality of life.</p>
+      </div>
+      <div class="add-card">
+        <div class="add-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+        <div class="add-title">Surgery Referrals</div>
+        <p class="add-desc">When surgical intervention is needed — cataract surgery, LASIK, or retinal disorders — Dr. Ezeimo provides thorough pre-operative assessments and coordinates referrals to trusted ophthalmic surgeons.</p>
+      </div>
+      <div class="add-card">
+        <div class="add-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="add-title">Anti-Blue Light Lenses</div>
+        <p class="add-desc">Our anti-blue light lenses filter out high-energy visible light from screens, reducing digital eye strain, improving sleep quality, and protecting long-term retinal health.</p>
+      </div>
+      <div class="add-card">
+        <div class="add-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></div>
+        <div class="add-title">Photochromic Lenses</div>
+        <p class="add-desc">Photochromic lenses automatically darken in sunlight and return to clear indoors, offering seamless protection in all lighting conditions — ideal for patients who move frequently between environments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="services-cta">
+  <div class="container">
+    <div class="services-cta-grid reveal">
+      <div>
+        <div class="section-label" style="margin-bottom:12px">Ready to Get Started?</div>
+        <h2 style="font-weight:600;font-size:clamp(1.6rem,2.5vw,2.2rem);color:var(--cream);line-height:1.2;letter-spacing:-.02em">
+          Book Your Appointment<br><span style="color:var(--gold)">Today</span>
+        </h2>
+      </div>
+      <div>
+        <p style="font-size:.95rem;color:rgba(250,248,243,.7);line-height:1.75;margin-bottom:28px">
+          Whether you need a routine eye check, new glasses, or specialist advice, Dr. Ezeimo and the EagleSight team are here to help. Contact us today to schedule your visit.
+        </p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="contact.html" class="btn-gold">Book an Appointment</a>
+          <a href="about.html" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cream);font-weight:600;font-size:.875rem;letter-spacing:.04em;padding:14px 32px;border:1px solid rgba(250,248,243,.3);text-transform:uppercase;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(250,248,243,.7)'" onmouseout="this.style.borderColor='rgba(250,248,243,.3)'">Meet the Doctor</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="components.js"></script>
+<script>renderNavbar('Services'); renderFooter();</script>
+</body>
+</html>

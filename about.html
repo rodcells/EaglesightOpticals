@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — EagleSight Opticals and Eye Clinic</title>
+  <meta name="description" content="Meet Dr. Onyinye Ezeimo and the EagleSight team. Over a decade of expert optometry in Benin City, Edo State."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .doctor-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start;
+    }
+    @media (max-width: 767px) { .doctor-grid { grid-template-columns: 1fr; } }
+
+    .photo-wrap { position: relative; }
+    .photo-frame {
+      position: absolute; top: 20px; left: 20px;
+      right: -20px; bottom: -20px;
+      border: 2px solid rgba(201,169,110,.3); z-index: 0;
+    }
+    .photo-wrap img {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 420px;
+      aspect-ratio: 3/4; object-fit: cover; object-position: top center;
+    }
+    .name-badge {
+      position: absolute; bottom: -36px; left: 20px; z-index: 2;
+      background: var(--emerald); padding: 16px 24px;
+    }
+    .name-badge .name { font-weight: 700; font-size: 1rem; color: var(--cream); line-height: 1.2; }
+    .name-badge .role { font-size: .75rem; color: rgba(250,248,243,.75); letter-spacing: .08em; margin-top: 4px; }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; border-top: 1px solid var(--border); padding-top: 28px; }
+    .mini-stat .val { font-weight: 700; font-size: 1.8rem; color: var(--emerald); line-height: 1; margin-bottom: 6px; }
+    .mini-stat .lbl { font-size: .75rem; color: #7A8E84; letter-spacing: .06em; text-transform: uppercase; }
+
+    .credentials-section { padding: 80px 0; background: #F3F0E8; }
+    .creds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 24px; }
+    .cred-card { background: var(--cream); padding: 32px; border-top: 3px solid var(--gold); box-shadow: 0 2px 16px rgba(12,26,20,.06); }
+    .cred-icon { width: 44px; height: 44px; background: rgba(14,107,80,.08); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .cred-icon svg { color: var(--emerald); }
+    .cred-title { font-weight: 600; font-size: 1rem; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+    .cred-inst { font-size: .875rem; color: var(--subtle); margin-bottom: 12px; }
+    .cred-year { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); background: rgba(201,169,110,.1); padding: 4px 10px; }
+
+    .values-section { padding: 80px 0; background: var(--dark); }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 24px; }
+    .value-card { padding: 36px; border: 1px solid rgba(201,169,110,.18); transition: border-color .25s; }
+    .value-card:hover { border-color: rgba(201,169,110,.55); }
+    .value-icon { width: 48px; height: 48px; border: 1px solid rgba(201,169,110,.4); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .value-icon svg { color: var(--gold); }
+    .value-title { font-weight: 600; font-size: 1.05rem; color: var(--cream); margin-bottom: 12px; }
+    .value-desc { font-size: .9rem; color: #8A9E94; line-height: 1.75; }
+
+    .cta-green { background: var(--emerald); padding: 72px 0; text-align: center; }
+    .cta-green h2 { font-weight: 600; font-size: clamp(1.6rem,2.5vw,2.2rem); color: var(--cream); margin-bottom: 16px; line-height: 1.2; }
+    .cta-green p { font-size: 1rem; color: rgba(250,248,243,.8); max-width: 480px; margin: 0 auto 36px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-circle" style="top:-80px;right:-80px;width:400px;height:400px"></div>
+  <div class="page-hero-circle" style="top:40px;right:40px;width:240px;height:240px"></div>
+  <div class="container">
+    <div class="section-label" style="margin-bottom:16px">About EagleSight</div>
+    <h1>Meet the Doctor<br><span>Behind the Vision</span></h1>
+  </div>
+</section>
+
+<!-- DOCTOR PROFILE -->
+<section style="padding:80px 0 100px">
+  <div class="container">
+    <div class="doctor-grid">
+      <div class="photo-wrap reveal">
+        <div class="photo-frame"></div>
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663405015084/nTcK9GZouwpxY9KVaF43dv/dr-onyinye-ezeimo_8a7347a2.png" alt="Dr. Onyinye Ezeimo"/>
+        <div class="name-badge">
+          <div class="name">Dr. Onyinye Ezeimo</div>
+          <div class="role">Chief Consulting Optometrist</div>
+        </div>
+      </div>
+      <div class="reveal" style="padding-top:8px">
+        <div class="section-label" style="margin-bottom:16px">Our Lead Optometrist</div>
+        <h2 style="font-weight:600;font-size:clamp(1.6rem,2.5vw,2.2rem);color:var(--dark);line-height:1.2;letter-spacing:-.02em;margin-bottom:24px">
+          A Decade of Clarity,<br><span style="color:var(--emerald)">Compassion & Expertise</span>
+        </h2>
+        <div style="width:48px;height:2px;background:var(--gold);margin-bottom:28px"></div>
+        <p style="font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:20px">
+          Dr. Onyinye Ezeimo is a highly trained and dedicated optometrist who graduated with a Doctor of Optometry degree from the University of Benin in 2012. With over a decade of clinical experience, she has built a reputation for delivering precise, patient-centred eye care to individuals and families across Benin City and Edo State.
+        </p>
+        <p style="font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:20px">
+          As the Chief Consulting Optometrist at EagleSight Opticals and Eye Clinic, Dr. Ezeimo leads every aspect of patient care — from comprehensive computerised eye examinations to prescribing corrective lenses and managing complex visual conditions. She is deeply passionate about making quality eye care accessible to everyone, regardless of age or background.
+        </p>
+        <p style="font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:32px">
+          Beyond her clinical work, Dr. Ezeimo is committed to holistic well-being — she is currently pursuing a Master of Public Health to deepen her understanding of community health, and holds a Master's degree in Christian Counselling, reflecting her belief that true care extends beyond the physical. A devoted wife and mother of five, she brings the same warmth and dedication she gives her family to every patient she serves.
+        </p>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="val">13+</div><div class="lbl">Years Experience</div></div>
+          <div class="mini-stat"><div class="val">5,000+</div><div class="lbl">Patients Served</div></div>
+          <div class="mini-stat"><div class="val">98%</div><div class="lbl">Satisfaction Rate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="credentials-section">
+  <div class="container">
+    <div style="margin-bottom:48px" class="reveal">
+      <div class="section-label" style="margin-bottom:12px">Education & Qualifications</div>
+      <h2 style="font-weight:600;font-size:clamp(1.6rem,2.5vw,2.2rem);color:var(--dark);line-height:1.2;letter-spacing:-.02em">Academic Credentials</h2>
+    </div>
+    <div class="creds-grid reveal">
+      <div class="cred-card">
+        <div class="cred-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="cred-title">Doctor of Optometry</div>
+        <div class="cred-inst">University of Benin</div>
+        <div class="cred-year">2012</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div class="cred-title">Master of Public Health</div>
+        <div class="cred-inst">Miva Open University</div>
+        <div class="cred-year">In View</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="cred-title">Master's in Christian Counselling</div>
+        <div class="cred-inst">Patriot Bible University</div>
+        <div class="cred-year">Completed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="container">
+    <div style="margin-bottom:48px" class="reveal">
+      <div class="section-label" style="margin-bottom:12px">What We Stand For</div>
+      <h2 style="font-weight:600;font-size:clamp(1.6rem,2.5vw,2.2rem);color:var(--cream);line-height:1.2;letter-spacing:-.02em">Our Core Values</h2>
+    </div>
+    <div class="values-grid reveal">
+      <div class="value-card">
+        <div class="value-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="value-title">Precision Care</div>
+        <div class="value-desc">Every patient receives a thorough, computerised examination using the latest diagnostic technology to ensure accurate results.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="value-title">Compassionate Service</div>
+        <div class="value-desc">We treat every patient like family — with warmth, patience, and a genuine commitment to their long-term visual health.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="value-title">Community Focus</div>
+        <div class="value-desc">Rooted in Benin City, we are dedicated to improving eye health awareness and access to quality optical care across Edo State.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-green">
+  <div class="container">
+    <h2>Ready to Experience Expert Eye Care?</h2>
+    <p>Book a consultation with Dr. Ezeimo today and take the first step towards clearer, healthier vision.</p>
+    <a href="contact.html" class="btn-gold">Book an Appointment</a>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="components.js"></script>
+<script>renderNavbar('About'); renderFooter();</script>
+</body>
+</html>
